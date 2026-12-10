@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$a,b\\in\\mathbb R$ with $-1-\\sqrt{2}\\le a<b\\le -2$",
+      "id": "real-interval",
+      "lean_fragment": "  ∀ a b : ℝ, -1 - Real.sqrt 2 ≤ a → a < b → b ≤ -2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cograph is a finite simple undirected graph with no induced four-vertex path $P_4$. For a connected graph $G$,",
+      "id": "finite-connected-cograph",
+      "lean_fragment": "    ∃ (V : Type) (finite : Fintype V) (G : SimpleGraph V) (lam : ℝ) (v : V → ℝ),\n      G.Connected ∧ IsEmpty (SimpleGraph.pathGraph 4 ↪g G) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$d_G(u,w)$ for graph distance and $e_G(u)=\\max_{w\\in V}d_G(u,w)$ for the eccentricity of $u$.",
+      "id": "graph-distance-and-eccentricity",
+      "lean_fragment": "    if (G.dist u v : ℕ∞) = max (G.eccent u) (G.eccent v)\n    then (G.dist u v : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(E_{\\max}(G))_{uw}=\n\\begin{cases}\nd_G(u,w),&d_G(u,w)=\\max\\{e_G(u),e_G(w)\\},\\\\\n0,&\\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "maximum-rule-matrix",
+      "lean_fragment": "noncomputable def cographEccentricityMax {V : Type} (G : SimpleGraph V) :\n    Matrix V V ℝ := by\n  classical\n  exact fun u v =>\n    if (G.dist u v : ℕ∞) = max (G.eccent u) (G.eccent v)\n    then (G.dist u v : ℝ)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist a finite connected cograph $G$ with vertex set $V$, a real eigenvalue $\\lambda\\in(a,b)$, and a nonzero vector $v\\in\\mathbb R^V$ such that\n$$E_{\\max}(G)v=\\lambda v.$$",
+      "id": "spectral-witness",
+      "lean_fragment": "    ∃ (V : Type) (finite : Fintype V) (G : SimpleGraph V) (lam : ℝ) (v : V → ℝ),\n      G.Connected ∧ IsEmpty (SimpleGraph.pathGraph 4 ↪g G) ∧\n      a < lam ∧ lam < b ∧ v ≠ 0 ∧\n        (letI := finite\n         (cographEccentricityMax G).mulVec v = lam • v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-35413ad7bccb2b81b58c2000939221b792950354",
+  "reading": {
+    "en": {
+      "contribution": "The target states the general connected-cograph answer. Every nonempty open subinterval between −1−√2 and −2 contains an eigenvalue of some finite connected cograph for the survey’s maximum rule.",
+      "credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura pose Open Problem 14.3 in arXiv:2611.06981v1. TrureTuring contributors prove the joint witness theorem used for this branch in the pinned MannaMandalTuraEccentricityDensity.result.",
+      "motivation": "The survey’s block decomposition reduces the maximum-rule eccentricity spectrum of connected cographs to adjacency spectral information and motivates asking how far a uniform negative spectral exclusion extends below −2.",
+      "statement": "Determine the sharp eigenvalue-free interval on the negative side between $-1-\\sqrt{2}$ and $-2$ for finite connected cographs, using the survey’s maximum-rule eccentricity matrix $E_{\\max}$.\n\nThe Lean target states the answer that there is no nonempty open interval in the stated band that is free of eigenvalues uniformly over the class. For every $a,b\\in\\mathbb R$ with $-1-\\sqrt{2}\\le a<b\\le -2$, there exist a finite connected cograph $G$ with vertex set $V$, a real eigenvalue $\\lambda\\in(a,b)$, and a nonzero vector $v\\in\\mathbb R^V$ such that\n$$E_{\\max}(G)v=\\lambda v.$$",
+      "title": "The sharp negative eccentricity gap for connected cographs (Manna–Mandal–Tura, Open Problem 14.3)"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画一般连通余图区间支项的答案。−1−√2 与 −2 之间的每个非空开子区间都包含某张有限连通余图在最大值规则下的偏心矩阵特征值。",
+      "credit": "Pallabi Manna、Santanu Mandal 和 Fernando C. Tura 在 arXiv:2611.06981v1 提出开放问题 14.3。TrureTuring 贡献者的固定声明 MannaMandalTuraEccentricityDensity.result 提供本支项所用的共同见证。",
+      "motivation": "综述的定理 7.1 把最大值规则下的连通余图偏心谱化为邻接谱数据，由此提出 −2 左侧指定负带内是否存在整个图类共同避开的开区间。",
+      "statement": "对有限连通余图，求 $-1-\\sqrt{2}$ 与 $-2$ 之间最优的负侧无特征值区间。偏心矩阵 $E_{\\max}$ 采用综述中的最大值规则。\n\nLean 目标刻画的答案是，该负带内不存在对整个图类都无特征值的非空开区间。对任意满足 $-1-\\sqrt{2}\\le a<b\\le -2$ 的实数 $a,b$，存在顶点集为 $V$ 的有限连通余图 $G$、实特征值 $\\lambda\\in(a,b)$ 以及非零向量 $v\\in\\mathbb R^V$，使得\n$$E_{\\max}(G)v=\\lambda v.$$",
+      "title": "Manna–Mandal–Tura 开放问题 14.3：连通余图的最优负偏心谱间隙"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-134414-EC5B-ConnectedCographNegativeEccentricityGap",
+  "review_scope": {
+    "boundary_cases": "Endpoints of (a,b) may coincide with either edge of the prescribed band. The interval is nonempty and the eigenvalue lies in its strict interior.",
+    "correspondence": {
+      "conclusion": "For each such pair the witness has a real λ strictly between a and b and a nonzero real vector satisfying the maximum-rule eigenvector equation. This gives an empty uniform gap in the prescribed band.",
+      "correspondence": "The frozen source and Lean agree on the outer bounds, the order of quantifiers, the graph class, the matrix entries and the witness equation. The pinned result supplies both matrix rules with a shared witness.",
+      "definitions": "Sections 1 and 1.1 describe finite induced-P₄-free simple graphs, and §2 supplies connectedness, distance, eccentricity and the maximum-rule matrix ε(G).",
+      "hypotheses": "For every real pair −1−√2 ≤ a < b ≤ −2, the witness is required to be a finite connected simple undirected graph without an induced four-vertex path.",
+      "reviewer": "site-review-VGDi-D4Jaml_F2eN8vLJG4ZBA-N0lrYMBlRxKdo9u0o",
+      "scope": "The registration covers general connected cographs with the survey’s maximum rule. The C-graph interval and characterization by eccentricity spectrum are separate branches of the same source paragraph.",
+      "source_statement": "Open Problem 14.3 on printed p. 22 asks for a sharp eigenvalue-free interval between −1−√2 and −2. This registration follows its interval clause for general connected cographs."
+    },
+    "dependencies": "The target imports Mathlib for native graph and matrix notions. The solution separately imports the fixed TrureTuring result and uses the maximum-rule projection after choosing interior endpoints.",
+    "domains": "The endpoints and eigenvalue are real. The finite vertex type V indexes the simple graph, both matrix axes and the real coordinates of the witness vector.",
+    "nonvacuity": "The inequalities admit the full band since √2 > 1. A three-vertex path illustrates that the graph class is nonempty, and the fixed result supplies the stronger spectral witness.",
+    "preparer": "site-publication-35413ad7bccb2b81b58c2000939221b792950354",
+    "reviewer": "site-review-VGDi-D4Jaml_F2eN8vLJG4ZBA-N0lrYMBlRxKdo9u0o",
+    "source_sha256": "3f597cda5758c1fc2dee8c6a60d044404d8a22727e6c80b26b320381dba990e5",
+    "target_digest": "8aee718b88461dcf424afc47d268f911e2c56f51ea321ac5507c60a40bed111b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "arXiv:2611.06981v1, §14, Open Problem 14.3 (Eccentricity), printed p. 22, the negative-interval clause restricted to general connected cographs. The maximum definition is in §2, printed p. 4.",
+    "path": "README.md",
+    "prior_credit": "Manna, Mandal and Tura give the maximum-rule decomposition in Theorem 7.1 and pose the negative-interval question in Open Problem 14.3. TrureTuring contributors prove a joint witness for both eccentricity rules in every strict subinterval of (−4,−2). Restricting that theorem to intervals in the survey band settles this branch.\n\nManna、Mandal 和 Tura 在定理 7.1 给出最大值规则下的块分解，并在开放问题 14.3 提出负区间问题。TrureTuring 贡献者证明，(−4,−2) 内每个端点严格在带内的开子区间都存在适用于两种偏心矩阵规则的共同见证。限制到综述负带内即可解答本支项。",
+    "revision": "35413ad7bccb2b81b58c2000939221b792950354",
+    "sha256": "3f597cda5758c1fc2dee8c6a60d044404d8a22727e6c80b26b320381dba990e5"
+  },
+  "source_digest": "3f597cda5758c1fc2dee8c6a60d044404d8a22727e6c80b26b320381dba990e5",
+  "sources": {
+    "README.md": {
+      "sha256": "3f597cda5758c1fc2dee8c6a60d044404d8a22727e6c80b26b320381dba990e5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ENat\n\n/-- The maximum-rule eccentricity matrix in §2 of Manna–Mandal–Tura. -/\nnoncomputable def cographEccentricityMax {V : Type} (G : SimpleGraph V) :\n    Matrix V V ℝ := by\n  classical\n  exact fun u v =>\n    if (G.dist u v : ℕ∞) = max (G.eccent u) (G.eccent v)\n    then (G.dist u v : ℝ)\n    else 0\n\n/-- The general connected-cograph interval branch of Open Problem 14.3.\nEvery nonempty open subinterval of the specified band contains an eigenvalue. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b : ℝ, -1 - Real.sqrt 2 ≤ a → a < b → b ≤ -2 →\n    ∃ (V : Type) (finite : Fintype V) (G : SimpleGraph V) (lam : ℝ) (v : V → ℝ),\n      G.Connected ∧ IsEmpty (SimpleGraph.pathGraph 4 ↪g G) ∧\n      a < lam ∧ lam < b ∧ v ≠ 0 ∧\n        (letI := finite\n         (cographEccentricityMax G).mulVec v = lam • v)\n",
+    "state": "preparing",
+    "target_digest": "8aee718b88461dcf424afc47d268f911e2c56f51ea321ac5507c60a40bed111b"
+  },
+  "target_id": "proposition"
+}
