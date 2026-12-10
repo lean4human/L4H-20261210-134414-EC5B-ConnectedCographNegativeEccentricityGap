@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-134414-EC5B-ConnectedCographNegativeEccentricityGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the sharp eigenvalue-free interval on the negative side between $-1-\\sqrt{2}$ and $-2$ for finite connected cographs, using the survey’s maximum-rule eccentricity matrix $E_{\\max}$.\n\nThe Lean target states the answer that there is no nonempty open interval in the stated band that is free of eigenvalues uniformly over the class. For every $a,b\\in\\mathbb R$ with $-1-\\sqrt{2}\\le a<b\\le -2$, there exist a finite connected cograph $G$ with vertex set $V$, a real eigenvalue $\\lambda\\in(a,b)$, and a nonzero vector $v\\in\\mathbb R^V$ such that\n$$E_{\\max}(G)v=\\lambda v.$$",
+          "title": "The sharp negative eccentricity gap for connected cographs (Manna–Mandal–Tura, Open Problem 14.3)",
+          "value": "This determines whether the negative band contains any open interval excluded by the eccentricity spectrum of every finite connected cograph. The quantifier over subintervals captures uniform exclusion across the whole class."
+        },
+        "zh": {
+          "statement": "对有限连通余图，求 $-1-\\sqrt{2}$ 与 $-2$ 之间最优的负侧无特征值区间。偏心矩阵 $E_{\\max}$ 采用综述中的最大值规则。\n\nLean 目标刻画的答案是，该负带内不存在对整个图类都无特征值的非空开区间。对任意满足 $-1-\\sqrt{2}\\le a<b\\le -2$ 的实数 $a,b$，存在顶点集为 $V$ 的有限连通余图 $G$、实特征值 $\\lambda\\in(a,b)$ 以及非零向量 $v\\in\\mathbb R^V$，使得\n$$E_{\\max}(G)v=\\lambda v.$$",
+          "title": "Manna–Mandal–Tura 开放问题 14.3：连通余图的最优负偏心谱间隙",
+          "value": "该问题确定负带内是否有被所有有限连通余图的偏心谱共同避开的开区间。对每个开子区间取量词，刻画的是整个图类的统一谱排除。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "arXiv:2611.06981v1, §14, Open Problem 14.3 (Eccentricity), printed p. 22, the negative-interval clause restricted to general connected cographs. The maximum definition is in §2, printed p. 4.",
+        "path": "README.md",
+        "prior_credit": "Manna, Mandal and Tura give the maximum-rule decomposition in Theorem 7.1 and pose the negative-interval question in Open Problem 14.3. TrureTuring contributors prove a joint witness for both eccentricity rules in every strict subinterval of (−4,−2). Restricting that theorem to intervals in the survey band settles this branch.\n\nManna、Mandal 和 Tura 在定理 7.1 给出最大值规则下的块分解，并在开放问题 14.3 提出负区间问题。TrureTuring 贡献者证明，(−4,−2) 内每个端点严格在带内的开子区间都存在适用于两种偏心矩阵规则的共同见证。限制到综述负带内即可解答本支项。",
+        "revision": "35413ad7bccb2b81b58c2000939221b792950354",
+        "sha256": "3f597cda5758c1fc2dee8c6a60d044404d8a22727e6c80b26b320381dba990e5"
+      },
+      "state": "preparing",
+      "target_digest": "8aee718b88461dcf424afc47d268f911e2c56f51ea321ac5507c60a40bed111b"
+    }
+  }
 }
