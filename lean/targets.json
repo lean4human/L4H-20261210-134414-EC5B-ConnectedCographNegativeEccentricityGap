@@ -24,6 +24,30 @@
           "value": "该问题确定负带内是否有被所有有限连通余图的偏心谱共同避开的开区间。对每个开子区间取量词，刻画的是整个图类的统一谱排除。"
         }
       },
+      "review": {
+        "boundary_cases": "Endpoints of (a,b) may coincide with either edge of the prescribed band. The interval is nonempty and the eigenvalue lies in its strict interior.",
+        "correspondence": {
+          "conclusion": "For each such pair the witness has a real λ strictly between a and b and a nonzero real vector satisfying the maximum-rule eigenvector equation. This gives an empty uniform gap in the prescribed band.",
+          "correspondence": "The frozen source and Lean agree on the outer bounds, the order of quantifiers, the graph class, the matrix entries and the witness equation. The pinned result supplies both matrix rules with a shared witness.",
+          "definitions": "Sections 1 and 1.1 describe finite induced-P₄-free simple graphs, and §2 supplies connectedness, distance, eccentricity and the maximum-rule matrix ε(G).",
+          "hypotheses": "For every real pair −1−√2 ≤ a < b ≤ −2, the witness is required to be a finite connected simple undirected graph without an induced four-vertex path.",
+          "reviewer": "site-review-VGDi-D4Jaml_F2eN8vLJG4ZBA-N0lrYMBlRxKdo9u0o",
+          "scope": "The registration covers general connected cographs with the survey’s maximum rule. The C-graph interval and characterization by eccentricity spectrum are separate branches of the same source paragraph.",
+          "source_statement": "Open Problem 14.3 on printed p. 22 asks for a sharp eigenvalue-free interval between −1−√2 and −2. This registration follows its interval clause for general connected cographs."
+        },
+        "dependencies": "The target imports Mathlib for native graph and matrix notions. The solution separately imports the fixed TrureTuring result and uses the maximum-rule projection after choosing interior endpoints.",
+        "domains": "The endpoints and eigenvalue are real. The finite vertex type V indexes the simple graph, both matrix axes and the real coordinates of the witness vector.",
+        "evidence": {
+          "audit_sha256": "2420e66088274fe817f8e1e4db175f687e50bdb8670b33852b32ba1133d964db",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c92fef256c91964308b835cfa3ad3911eaa35da54adbcb77b23770d1a35e4fe1"
+        },
+        "nonvacuity": "The inequalities admit the full band since √2 > 1. A three-vertex path illustrates that the graph class is nonempty, and the fixed result supplies the stronger spectral witness.",
+        "preparer": "site-publication-35413ad7bccb2b81b58c2000939221b792950354",
+        "reviewer": "site-review-VGDi-D4Jaml_F2eN8vLJG4ZBA-N0lrYMBlRxKdo9u0o",
+        "source_sha256": "3f597cda5758c1fc2dee8c6a60d044404d8a22727e6c80b26b320381dba990e5",
+        "target_digest": "8aee718b88461dcf424afc47d268f911e2c56f51ea321ac5507c60a40bed111b"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "35413ad7bccb2b81b58c2000939221b792950354",
         "sha256": "3f597cda5758c1fc2dee8c6a60d044404d8a22727e6c80b26b320381dba990e5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8aee718b88461dcf424afc47d268f911e2c56f51ea321ac5507c60a40bed111b"
     }
   }
