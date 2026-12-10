@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The premises allow a = −1−√2 or b = −2. The witness is strictly inside (a,b) even when either endpoint touches the boundary of the band.",
+      "clause": "real-interval",
+      "conclusion": "Exhibiting an eigenvalue for some graph in every such open interval gives the empty uniform-gap answer to the requested sharp interval in the specified band.",
+      "definitions": "An open interval with endpoints a and b consists of the real numbers strictly between them. Fixing the outer band allows both endpoints of the chosen interval to lie on its boundary.",
+      "dependencies": "The bounds use the real square root and real order. In the separate solution, the two trisection points satisfy the strict upstream bounds because −4 < −1−√2 and d < b ≤ −2.",
+      "hypotheses": "The frozen chain has a weak lower bound −1−√2 ≤ a, the strict inequality a < b, and a weak upper bound b ≤ −2. Lean encodes the same three premises in order.",
+      "nonvacuity": "The full interval is admissible because √2 > 1 gives −1−√2 < −2. The strict middle inequality ensures every interval quantified by the target contains real numbers.",
+      "quantifiers": "The two real endpoints are universally quantified before any graph, eigenvalue or vector is chosen. The graph is allowed to depend on the interval.",
+      "scope_and_credit": "Manna, Mandal and Tura specify the band in Open Problem 14.3 on p. 22. The TrureTuring result supplies the affirmative density answer for this general-cograph branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness includes a nonzero function V → ℝ, which excludes an empty vertex type. Finite nonempty vertex sets of any size are allowed by the graph conditions.",
+      "clause": "finite-connected-cograph",
+      "conclusion": "The graph returned for each interval belongs to the class of finite connected cographs, so its maximum-rule spectrum can witness the failure of a uniform gap over that class.",
+      "definitions": "SimpleGraph encodes a symmetric irreflexive adjacency relation. An induced four-vertex path corresponds to an embedding of pathGraph 4 that preserves and reflects adjacency, and IsEmpty excludes such an embedding.",
+      "dependencies": "The frozen file uses Mathlib SimpleGraph, Connected, Fintype and the induced-embedding notation. The fixed TrureTuring dossier documents the corresponding native P4Free predicate used by result.",
+      "hypotheses": "Fintype V supplies finiteness. The witness satisfies G.Connected and the induced-P₄ exclusion from §1.1, with connectivity following the convention of §2 for distance-type matrices.",
+      "nonvacuity": "A three-vertex path is finite, connected and too small to contain an induced P₄. Existence of a graph with the additional spectral conditions is the positive claim supplied by the pinned theorem.",
+      "quantifiers": "For each admissible interval Lean chooses one vertex type V, its Fintype instance and a graph G on V. All the subsequent spectral conditions refer to that same graph.",
+      "scope_and_credit": "The source defines cographs in §1 and §1.1 and imposes connectedness in §2. The graph witness ranges over all connected cographs in the interval branch of §14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal vertices the distance is zero. A singleton has eccentricity zero and contributes the zero matrix entry under the same rule.",
+      "clause": "graph-distance-and-eccentricity",
+      "conclusion": "The equality comparing the coerced distance with both endpoint eccentricities tests exactly the paper’s condition for retaining that entry in the matrix.",
+      "definitions": "The paper uses shortest-path distance d_G(u,w) and its row maximum e_G(u). Lean uses SimpleGraph.dist and SimpleGraph.eccent, with extended natural values for the comparison.",
+      "dependencies": "Mathlib provides the native distance and eccentricity. The target compares in ℕ∞ and casts the retained finite natural distance to ℝ for the matrix.",
+      "hypotheses": "Connectedness guarantees a path for every pair, making the natural distance and its extended-natural form agree. Finiteness makes the row supremum an attained maximum.",
+      "nonvacuity": "For a finite connected graph with a vertex u, the set of distances from u contains zero and is finite and nonempty, so its largest value is defined.",
+      "quantifiers": "For every vertex u in the witness graph, eccentricity is the maximum of the distances over all vertices w of that same finite graph.",
+      "scope_and_credit": "These graph invariants come from §2 of the survey. The subscript G in the frozen manuscript makes explicit that both invariants come from the same graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality test includes ties between the endpoint eccentricities. On a diagonal entry the retained distance and the alternative zero value both yield zero.",
+      "clause": "maximum-rule-matrix",
+      "conclusion": "The entries of cographEccentricityMax give the same maximum-rule operator as the survey’s ε(G), so the target equation concerns the requested spectrum.",
+      "definitions": "Both definitions retain the graph distance exactly when it equals max(e_G(u),e_G(w)) and return zero in every other case. The resulting matrix is real and indexed by V in both directions.",
+      "dependencies": "The definition uses native graph distance and eccentricity. The fixed upstream eccentricityMatrix false selects max at lines 177–181, and Solution.lean takes the first equation.",
+      "hypotheses": "The matrix is applied to the finite connected graph in the witness, where distance and both eccentricities are finite. The maximum test uses both endpoints of each entry.",
+      "nonvacuity": "In the three-vertex path the two leaves each have eccentricity two and their mutual distance is two, so the maximum rule retains their off-diagonal entry.",
+      "quantifiers": "The definition is pointwise in each ordered pair of vertices u and w of the chosen graph. Target.lean uses the names u and v for the two matrix indices.",
+      "scope_and_credit": "The maximum rule is explicit in §2 and used in Theorem 7.1 of the survey. The standard minimum rule is separately cited and provides context for the stronger upstream theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either band endpoint may be used as an interval endpoint, but a witness eigenvalue at an interval endpoint fails the strict inequalities. The explicit nonzero condition excludes a trivial solution of the equation.",
+      "clause": "spectral-witness",
+      "conclusion": "Lean requires a < lam, lam < b, v ≠ 0 and the displayed matrix equation. Together these assert an actual maximum-rule eigenvalue strictly inside the chosen interval.",
+      "definitions": "A vector in ℝ^V is a function V → ℝ. With the finite instance installed, Matrix.mulVec gives E_max(G)v and pointwise real scalar multiplication gives λv.",
+      "dependencies": "The frozen target uses finite matrix-vector multiplication and real scalar multiplication. The solution uses the pinned result and unfolds the native induced-path and matrix definitions for its witnesses.",
+      "hypotheses": "The hypotheses on the interval are those in the real-interval clause. Connectedness and absence of an induced P₄ are required of the same graph whose matrix acts on v.",
+      "nonvacuity": "The equation and nonzero condition jointly express an eigenvalue. The fixed upstream result returns a single nonzero vector in both equations, and the first gives the required matrix action.",
+      "quantifiers": "Each admissible interval has existential witnesses V, a Fintype instance, G, a real λ and one vector v. The inequalities, nonzero test and eigenvector equation use these same witnesses.",
+      "scope_and_credit": "The survey poses the interval question in Open Problem 14.3. The cited TrureTuring theorem gives the spectral witnesses for the density answer, and wishpool_solution proves the frozen positive formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c92fef256c91964308b835cfa3ad3911eaa35da54adbcb77b23770d1a35e4fe1",
+  "repository": "lean4human/L4H-20261210-134414-EC5B-ConnectedCographNegativeEccentricityGap",
+  "reviewer_operation": "site-review-VGDi-D4Jaml_F2eN8vLJG4ZBA-N0lrYMBlRxKdo9u0o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README records the survey’s general connected-cograph interval question and spells out the empty uniform-gap answer. Its real interval, graph class, distance and eccentricity, pointwise maximum-rule matrix, and nonzero eigenvector witness are each anchored verbatim to README.md and to Target.lean. A hit in every admissible open interval is equivalent to the absence of a nonempty open interval avoiding the spectra of the whole class. The C-graph interval and spectral characterization occur separately in §14.3. The minimum rule is described as context for the stronger cited result.",
+  "source_digest": "3f597cda5758c1fc2dee8c6a60d044404d8a22727e6c80b26b320381dba990e5",
+  "target_id": "proposition"
+}
